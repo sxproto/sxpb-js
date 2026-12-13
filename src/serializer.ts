@@ -345,7 +345,7 @@ function serializeFieldBody(value: SxPB.Value, indent: number, level: number): s
   }
 
   if (value instanceof SxPB.Many) {
-    const parts = manyofParts(value, indent, level);
+    const parts = manyofParts(value, indent, level, true);
     if (indent > 0) return parts.length > 0 ? ` (())\n${parts.join("\n")}\n${pad}` : " (())";
     if (indent === 0) return parts.length > 0 ? ` (()) ${parts.join(" ")}` : " (())";
     return parts.length > 0 ? `(())${joinCondensed(parts)}` : "(())";

@@ -106,13 +106,17 @@ describe("manyof element keys", () => {
     expect(() => parse(source, true)).toThrow();
   });
 
-  it("names an anonymous first top-level entry to preserve the manyof container", () => {
+  it("names an anonymous first entry only in long-form manyofs", () => {
     const value = new SxpbMany([
       new SxpbLone({ "": 1 }),
       new SxpbLone({ "": 2 })
     ]);
 
     expect(stringify(value, 0)).toBe("(()) (value 1) 2");
+    expect(stringify({choice: new SxpbLone({route: value})}, 0)).toBe(
+      "((choice route) (()) (value 1) 2)"
+    );
+    expect(stringify({route: value}, 0)).toBe("((route) 1 2)");
     const reparsed = parse(stringify(value, 0), true);
     expect(reparsed).toBeInstanceOf(SxpbMany);
     expect((reparsed as SxpbMany).value.map(item => (item as SxpbLone).value)).toEqual([
